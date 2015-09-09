@@ -1,0 +1,1 @@
+api не совместима с приложениями (uwp) universal для windows 10
