@@ -6,6 +6,7 @@
 чи
 
 * Как сформировать вложение для сообщения?
+
 ``` csharp
 var albumid = 123456789;
 var photos = Api.Photo.Get(new PhotoGetParams
@@ -20,6 +21,7 @@ Api.Messages.Send(new MessagesSendParams
 	PeerId = Api.UserId.Value
 });
 ```
+
 * Как сформировать вложение для сообщения из локального файла?
 
 ```  csharp
@@ -39,5 +41,21 @@ Api.Messages.Send(new MessagesSendParams
 	Attachments = photos,
 	Message = "Message",
 	PeerId = Api.UserId.Value
+});
+```
+
+* Как загрузить документ как вложение для сообщения из локального файла?
+
+``` csharp
+// Получить адрес сервера для загрузки.
+var uploadServer = Api.Docs.GetUploadServer(987654321);
+// Загрузить файл.
+var wc = new WebClient();
+var responseFile = Encoding.ASCII.GetString(wc.UploadFile(uploadServer.UploadUrl, @"C:\Users\Raven\Downloads\https__vk_com_gif_fak.gif"));
+// Сохранить загруженный файл
+var photos = Api.Docs.Save(responseFile, "gif");
+Api.Wall.Post(new WallPostParams
+{
+	Attachments = photos, Message = "Test", OwnerId = -123456789
 });
 ```
