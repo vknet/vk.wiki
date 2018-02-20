@@ -59,3 +59,21 @@ Api.Wall.Post(new WallPostParams
 	Attachments = photos, Message = "Test", OwnerId = -123456789
 });
 ```
+
+* Загрузить картинку на сервер VK без сохранения на диск. (файл по аналогии)
+```csharp
+private async Task<string> UploadImage(string url, byte[] data)
+{
+	using (var client = new HttpClient())
+	{
+		var requestContent = new MultipartFormDataContent();
+		var imageContent = new ByteArrayContent(data);
+		imageContent.Headers.ContentType = MediaTypeHeaderValue.Parse("image/jpeg");
+		requestContent.Add(imageContent, "photo", "image.jpg");
+
+		var response = await client.PostAsync(url, requestContent);
+
+		return await response.Content.ReadAsStringAsync();
+	}
+}
+```
