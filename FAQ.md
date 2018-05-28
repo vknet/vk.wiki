@@ -6,7 +6,7 @@ var api = new VkApi(LogManager.CreateNullLogger());
 * Для обновления на версию **1.30.2 - 1.32.0** необходимо сначала установить предварительную версию **NLog 4.5.0-rc05 или выше**. С версии **1.33.0** Установка происходит как обычно
 * Что делать при возникновении ошибки **CaptchaNeededException**?
 
-1. Реализовать интерфейс ICapthaSolver и пробросить реализацию в конструктор [пример](https://github.com/cptch/.NetExample):
+1. Реализовать интерфейс [ICapthaSolver](https://github.com/vknet/vk/blob/master/VkNet/Abstractions/ICaptchaSolver.cs) ([пример реализации интерфейса](https://github.com/cptch/.NetExample/blob/master/CptchCaptchaSolving/CptchCaptchaSolver.cs)) и пробросить реализацию в конструктор:
 ``` csharp
 var api = new VkApi(LogManager.CreateNullLogger(), new CptchCaptchaSolver());
 ``` 
