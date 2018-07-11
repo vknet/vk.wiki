@@ -114,7 +114,7 @@ private async Task<string> UploadImage(string url, byte[] data)
 /// <param name="peerId">Идентификатор назначения</param>
 /// <param name="filename">Итоговое название документа</param>
 /// <returns>Аттачмент для отправки вместе с сообщением.</returns>
-public static async Task<VkAttachment> LoadDocumentToChatAsync(VkApi vkApi, byte[] data,
+public static async Task<MediaAttachment> LoadDocumentToChatAsync(VkApi vkApi, byte[] data,
     DocMessageType docMessageType, long peerId, string filename)
 {
     var uploadServer = vkApi.Docs.GetMessagesUploadServer(peerId, docMessageType);
@@ -125,7 +125,7 @@ public static async Task<VkAttachment> LoadDocumentToChatAsync(VkApi vkApi, byte
     if (documents.Count != 1)
         throw new ArgumentException($"Error while loading document attachment to {uploadServer.UploadUrl}");
 
-    return new VkAttachment(documents[0]);
+    return documents[0];
 }
 
 /// <summary>
