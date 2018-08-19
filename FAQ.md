@@ -49,7 +49,8 @@ var responseFile = Encoding.ASCII.GetString(wc.UploadFile(uploadServer.UploadUrl
 var photos = Api.Photo.Save(new PhotoSaveParams
 {
 	SaveFileResponse = responseFile,
-	AlbumId = 123
+	AlbumId = 123,
+        GroupId = 12345678,
 });
 Api.Messages.Send(new MessagesSendParams
 {
