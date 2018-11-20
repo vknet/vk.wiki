@@ -1,4 +1,8 @@
 # FAQ - Часто задаваемые вопросы
+
+## [Проблема отсутствия пакетов на полном фреймворке](https://docs.microsoft.com/ru-ru/nuget/reference/migrate-packages-config-to-package-reference)
+***
+
 ## [Как добавить в проект логгирование?](https://github.com/vknet/vk/wiki/Logging)
 ***
 
