@@ -12,7 +12,7 @@
 
 ## Что делать при возникновении ошибки **CaptchaNeededException**?
 
-1. Реализовать интерфейс [ICapthaSolver](https://github.com/vknet/vk/blob/master/VkNet/Abstractions/ICaptchaSolver.cs) ([пример реализации интерфейса](https://github.com/cptch/.NetExample/blob/master/CptchCaptchaSolving/CptchCaptchaSolver.cs)) и пробросить реализацию в конструктор:
+1. Реализовать интерфейс [ICapthaSolver](https://github.com/vknet/vk/blob/develop/VkNet/Abstractions/Core/ICaptchaSolver.cs) ([пример реализации интерфейса](https://github.com/cptch/.NetExample/blob/master/CptchCaptchaSolving/CptchCaptchaSolver.cs)) и пробросить реализацию в конструктор:
 ``` csharp
 var api = new VkApi(LogManager.CreateNullLogger(), new CptchCaptchaSolver());
 ```
