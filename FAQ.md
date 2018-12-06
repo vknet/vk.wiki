@@ -151,4 +151,4 @@ public static async Task<string> UploadFile(string url, byte[] data) {
 
 ```
 
-## Решение по обходу блокировки API Audio https://github.com/atckun/VkNetMusicBypass
+## Решение по обходу блокировки API Audio https://github.com/atckun/VkNet.AudioBypass
