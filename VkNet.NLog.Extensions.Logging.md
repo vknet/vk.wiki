@@ -19,7 +19,7 @@ public static void Main(string[] args)
                 });
             });
             NLog.LogManager.LoadConfiguration("nlog.config");
-            var api = new new VkApi(services);
+            var api = new VkApi(services);
             api.Authorization(...);
             Console.WriteLine(api.Token);
 
