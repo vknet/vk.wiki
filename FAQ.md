@@ -90,7 +90,7 @@ Api.Wall.Post(new WallPostParams
 
 ***
 
-## Загрузить картинку на сервер VK без сохранения на диск. (файл по аналогии)
+## Загрузить картинку на сервер VK без сохранения на диск.
 ```csharp
 private async Task<string> UploadImage(string url, byte[] data)
 {
@@ -108,6 +108,27 @@ private async Task<string> UploadImage(string url, byte[] data)
 }
 ```
 
+***
+
+## Загрузить файл на сервер VK без сохранения на диск.
+```csharp
+private async Task<string> UploadFile(string url, byte[] data)
+{
+    using (var client = new HttpClient())
+    {
+        var requestContent = new MultipartFormDataContent();
+        var content = new ByteArrayContent(data);
+        content.Headers.ContentType = MediaTypeHeaderValue.Parse("multipart/form-data");
+        requestContent.Add(content, "file", "file.png"); 
+        //Указываемое расширение должно соответствовать расширению загружаемого файла.
+        //В данном примере показана загрузка png картинки
+        var response = await client.PostAsync(url, requestContent);
+        return Encoding.Default.GetString(await response.Content.ReadAsByteArrayAsync());
+    }
+}
+```
+В данном примере в качестве документа отправляется png картинка, но аналогичным образом можно отправлять любой документ. Достаточно просто изменить расширение на необходимое вам.  
+Данный способ является **универсальным** для любых типов файлов.  
 
 ***
 
