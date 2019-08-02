@@ -18,7 +18,16 @@ var api = new VkApi(LogManager.CreateNullLogger(), new CptchCaptchaSolver());
 ```
 
 ***
- 
+
+## Как отправить простое сообщение?  
+```csharp
+Api.Messages.Send(new MessagesSendParams
+{
+    UserId = 12345678, //Id получателя
+    Message = "Message", //Сообщение
+    RandomId = new Random().Next(999999) //Уникальный идентификатор
+});
+``` 
 ## Как сформировать вложение для сообщения?
 
 ``` csharp
@@ -151,6 +160,39 @@ public static async Task<string> UploadFile(string url, byte[] data) {
 
 ```
 
+## Как отправить сообщение с клавиатурой?  
+Для примера используем простую клавиатуру с одной кнопкой, имеющей надпись "Привет".  
+```csharp
+var keyboard = new MessageKeyboard
+{
+    Buttons = new List<List<MessageKeyboardButton>>
+    {
+        new List<MessageKeyboardButton>
+        {
+            new MessageKeyboardButton
+            {
+                Action = new MessageKeyboardButtonAction
+                {
+                    Type = KeyboardButtonActionType.Text, //Тип кнопки клавиатуры
+                    Label = "Привет", //Надпись на кнопке
+                },
+                Color = KeyboardButtonColor.Default //Цвет кнопки
+            }
+        }
+    }
+};
+```
+Для отправки данной клавиатуры нужно просто передать ее при отправке сообщения в свойстве Keyboard    
+```csharp
+Api.Messages.Send(new MessagesSendParams
+{
+    UserId = 12345678, //Id получателя
+    Message = "Message", //Сообщение
+    Keyboard = keyboard, // Клавиатура
+    RandomId = new Random().Next(999999) //Уникальный идентификатор
+});
+```
+Подробную информацию о клавиатурах можно найти [здесь](https://vk.com/dev/bots_docs_3)  
 ## Решение по обходу блокировки API Audio https://github.com/hikiblade/VkNet.AudioBypass
 
 ## Реализация Callback https://github.com/atckun/VkNetCallbackTemplate
