@@ -1,9 +1,11 @@
 # FAQ - Часто задаваемые вопросы
 
 ## [Проблема отсутствия пакетов на полном фреймворке](https://docs.microsoft.com/ru-ru/nuget/reference/migrate-packages-config-to-package-reference)
+
 ***
 
 ## [Как добавить в проект логгирование?](https://github.com/vknet/vk/wiki/Logging)
+
 ***
 
 ## Для обновления на версию **1.30.2 - 1.32.0** необходимо сначала установить предварительную версию **NLog 4.5.0-rc05 или выше**. С версии **1.33.0** Установка происходит как обычно
@@ -28,8 +30,11 @@ Api.Messages.Send(new MessagesSendParams
     RandomId = new Random().Next(999999) //Уникальный идентификатор
 });
 ``` 
-## Как сформировать вложение для сообщения?
 
+***
+
+## Как сформировать вложение для сообщения из файлов ВК?
+Ниже представлен пример, как можно прикрепить к сообщению файл, который уже загружен на сервера ВК:  
 ``` csharp
 var albumid = 123456789;
 var photos = Api.Photo.Get(new PhotoGetParams
@@ -47,88 +52,104 @@ Api.Messages.Send(new MessagesSendParams
 
 ***
 
-## Как сформировать вложение для сообщения из локального файла?
-
-```  csharp
-// Получить адрес сервера для загрузки.
-var uploadServer = Api.Photo.GetUploadServer(123);
-// Загрузить файл.
-var wc = new WebClient();
-var responseFile = Encoding.ASCII.GetString(wc.UploadFile(uploadServer.UploadUrl, @"fullPathToImage.jpg"));
-// Сохранить загруженный файл
-var photos = Api.Photo.Save(new PhotoSaveParams
-{
-	SaveFileResponse = responseFile,
-	AlbumId = 123,
-        GroupId = 12345678,
-});
-Api.Messages.Send(new MessagesSendParams
-{
-	Attachments = photos,
-	Message = "Message",
-	PeerId = Api.UserId.Value
-});
-```
-
-***
-
-## Как загрузить документ как вложение для сообщения из локального файла?
-
-``` csharp
-// Получить адрес сервера для загрузки.
-var uploadServer = Api.Docs.GetUploadServer(987654321);
-// Загрузить файл.
-var wc = new WebClient();
-var responseFile = Encoding.ASCII.GetString(wc.UploadFile(uploadServer.UploadUrl, @"C:\Users\Raven\Downloads\https__vk_com_gif_fak.gif"));
-// Сохранить загруженный файл
-var photos = Api.Docs.Save(responseFile, "gif");
-Api.Wall.Post(new WallPostParams
-{
-	Attachments = photos, Message = "Test", OwnerId = -123456789
-});
-```
-
-***
-
-## Загрузить картинку на сервер VK без сохранения на диск.
+## Как сформировать вложение для сообщения из локальных файлов или ссылок?
+Данный способ позволяет прикрепить к сообщению локальный файлы, а также файлы, взятые из интернета, то есть прикрепление файла через ссылку.  
+Если нужно отправить **картинку**, то для прикрепления её к сообщению можно использовать следующий метод:
 ```csharp
-private async Task<string> UploadImage(string url, byte[] data)
+public async void SendMessageWithImage(this VkApi Api)
 {
-	using (var client = new HttpClient())
-	{
-		var requestContent = new MultipartFormDataContent();
-		var imageContent = new ByteArrayContent(data);
-		imageContent.Headers.ContentType = MediaTypeHeaderValue.Parse("image/jpeg");
-		requestContent.Add(imageContent, "photo", "image.jpg");
+    var userId = 12345678; //Получатель сообщения
 
-		var response = await client.PostAsync(url, requestContent);
+    // Получить адрес сервера для загрузки картинок в сообщении
+    var uploadServer = Api.Photo.GetMessagesUploadServer(userId);
 
-		return await response.Content.ReadAsStringAsync();
-	}
+    // Загрузить картинку на сервер VK.
+    var response = await UploadFile(uploadServer.UploadUrl, 
+        "https://www.gstatic.com/webp/gallery/1.jpg", "jpg");
+
+    // Сохранить загруженный файл
+    var attachment = Api.Photo.SaveMessagesPhoto(response);
+
+    //Отправить сообщение с нашим вложением
+    Api.Messages.Send(new MessagesSendParams
+    {
+        UserId = userId, //Id получателя
+        Message = "Message", //Сообщение
+        Attachments = attachment, //Вложение
+        RandomId = new Random().Next(999999) //Уникальный идентификатор
+    });
 }
 ```
-
-***
-
-## Загрузить файл на сервер VK без сохранения на диск.
+Для прикрепления **вложения** к сообщению аналогичный метод будет выглядеть следующим образом:
 ```csharp
-private async Task<string> UploadFile(string url, byte[] data)
+public async void SendMessageWithFile(this VkApi Api)
 {
+    var userId = 12345678; //Получатель сообщения
+
+    // Получить адрес сервера для загрузки файлов в сообщении
+    var uploadServer = Api.Docs.GetMessagesUploadServer(userId);
+
+    // Загрузить файл на сервер VK.
+    var response = await UploadFile(uploadServer.UploadUrl,
+        "https://i.gifer.com/D446.gif", "gif");
+
+    // Сохранить загруженный файл
+    var title = "Test Gif"; //Название файла
+    var attachment = new List<MediaAttachment>
+    {
+        Api.Docs.Save(response, title ?? Guid.NewGuid().ToString())[0].Instance
+    };
+
+    //Отправить сообщение с нашим вложением
+    Api.Messages.Send(new MessagesSendParams
+    {
+        UserId = userId, //Id получателя
+        Message = "Message", //Сообщение
+        Attachments = attachment, //Вложение
+        RandomId = new Random().Next(999999) //Уникальный идентификатор
+    });
+}
+```
+Данный метод является **универсальным** для любых типов файлов.  
+Если файл взят из интернета то в метод *UploadFile* в качестве аргумента *file* мы передаем **ссылку** на этот файл.  
+Если мы загружаем локальный файл, то в аргумент *file* мы передаем **путь** к этому файлу.
+```csharp
+private async Task<string> UploadFile(string serverUrl, string file, string fileExtension)
+{
+    // Получение массива байтов из файла
+    var data = GetBytes(file);
+
+    // Создание запроса на загрузку файла на сервер
     using (var client = new HttpClient())
     {
         var requestContent = new MultipartFormDataContent();
         var content = new ByteArrayContent(data);
         content.Headers.ContentType = MediaTypeHeaderValue.Parse("multipart/form-data");
-        requestContent.Add(content, "file", "file.png"); 
-        //Указываемое расширение должно соответствовать расширению загружаемого файла.
-        //В данном примере показана загрузка png картинки.
-        var response = await client.PostAsync(url, requestContent);
+        requestContent.Add(content, "file", $"file.{fileExtension}");
+
+        var response = client.PostAsync(serverUrl, requestContent).Result;
         return Encoding.Default.GetString(await response.Content.ReadAsByteArrayAsync());
     }
 }
 ```
-В данном примере в качестве документа отправляется png картинка, но аналогичным образом можно отправлять любой документ. Достаточно просто изменить расширение на необходимое вам.  
-Данный способ является **универсальным** для любых типов файлов.  
+В зависимости от того, где мы берем файл: локально или из интернета, есть две реализации метода **GetBytes**.  
+Для файла, взятого из **интернета**, нам достаточно передать ссылку на этот файл в данный метод:
+```csharp
+private byte[] GetBytes(string fileUrl)
+{
+    using (var webClient = new WebClient())
+    {
+        return webClient.DownloadData(fileUrl);
+    }
+}
+```
+Если мы используем **локальный** файл, то нужно передать путь к файлу в следующий метод:
+```csharp
+private byte[] GetBytes(string filePath)
+{
+    return File.ReadAllBytes(filePath);
+}
+```
 
 ***
 
@@ -181,6 +202,8 @@ public static async Task<string> UploadFile(string url, byte[] data) {
 
 ```
 
+***
+
 ## Как отправить сообщение с клавиатурой?  
 Для примера используем простую клавиатуру с одной кнопкой, имеющей надпись "Привет":  
 ```csharp
@@ -215,6 +238,7 @@ Api.Messages.Send(new MessagesSendParams
 ```
 Подробную информацию о клавиатурах можно найти [здесь](https://vk.com/dev/bots_docs_3).  
 
+***
 
 ## Как прикрепить карту к сообщению?  
 ```csharp
@@ -228,6 +252,8 @@ Api.Messages.Send(new MessagesSendParams
 });
 ```
 Указав ширину и долготу, мы отправим пользователю сообщение с картой, на которой будет отмечена точка с данными координатами.  
+
+***
 
 ## Решение по обходу блокировки API Audio https://github.com/hikiblade/VkNet.AudioBypass
 
