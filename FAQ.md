@@ -121,7 +121,7 @@ private async Task<string> UploadFile(string url, byte[] data)
         content.Headers.ContentType = MediaTypeHeaderValue.Parse("multipart/form-data");
         requestContent.Add(content, "file", "file.png"); 
         //Указываемое расширение должно соответствовать расширению загружаемого файла.
-        //В данном примере показана загрузка png картинки
+        //В данном примере показана загрузка png картинки.
         var response = await client.PostAsync(url, requestContent);
         return Encoding.Default.GetString(await response.Content.ReadAsByteArrayAsync());
     }
@@ -182,7 +182,7 @@ public static async Task<string> UploadFile(string url, byte[] data) {
 ```
 
 ## Как отправить сообщение с клавиатурой?  
-Для примера используем простую клавиатуру с одной кнопкой, имеющей надпись "Привет".  
+Для примера используем простую клавиатуру с одной кнопкой, имеющей надпись "Привет":  
 ```csharp
 var keyboard = new MessageKeyboard
 {
@@ -203,7 +203,7 @@ var keyboard = new MessageKeyboard
     }
 };
 ```
-Для отправки данной клавиатуры нужно просто передать ее при отправке сообщения в свойстве Keyboard    
+Для отправки данной клавиатуры нужно просто передать ее при отправке сообщения в свойстве Keyboard:    
 ```csharp
 Api.Messages.Send(new MessagesSendParams
 {
@@ -213,7 +213,22 @@ Api.Messages.Send(new MessagesSendParams
     RandomId = new Random().Next(999999) //Уникальный идентификатор
 });
 ```
-Подробную информацию о клавиатурах можно найти [здесь](https://vk.com/dev/bots_docs_3)  
+Подробную информацию о клавиатурах можно найти [здесь](https://vk.com/dev/bots_docs_3).  
+
+
+## Как прикрепить карту к сообщению?  
+```csharp
+Api.Messages.Send(new MessagesSendParams
+{
+    UserId = 12345678, //Id получателя
+    Message = "Message", //Сообщение
+    Lat = 55.7531773, //Ширина
+    Longitude = 37.6157659, //Долгота
+    RandomId = new Random().Next(999999) //Уникальный идентификатор
+});
+```
+Указав ширину и долготу, мы отправим пользователю сообщение с картой, на которой будет отмечена точка с данными координатами.  
+
 ## Решение по обходу блокировки API Audio https://github.com/hikiblade/VkNet.AudioBypass
 
 ## Реализация Callback https://github.com/atckun/VkNetCallbackTemplate
