@@ -254,7 +254,25 @@ Api.Messages.Send(new MessagesSendParams
 Указав ширину и долготу, мы отправим пользователю сообщение с картой, на которой будет отмечена точка с данными координатами.  
 
 ***
+## Как получить ссылку на аудиозапиись в формате mp3?
 
+```csharp
+public static Uri DecodeAudioUrl(this Uri audioUrl)
+{
+    var segments = audioUrl.Segments.ToList();
+
+    segments.RemoveAt((segments.Count - 1) / 2);
+    segments.RemoveAt(segments.Count - 1);
+
+    segments[segments.Count - 1] = segments[segments.Count - 1].Replace("/", ".mp3");
+
+    return new Uri($"{audioUrl.Scheme}://{audioUrl.Host}{string.Join("", segments)}{audioUrl.Query}");
+}
+//...
+audio.Url.DecodeAudioUrl();
+```
+
+***
 ## Решение по обходу блокировки API Audio https://github.com/hikiblade/VkNet.AudioBypass
 
 ## Реализация Callback https://github.com/atckun/VkNetCallbackTemplate
