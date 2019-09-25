@@ -27,7 +27,7 @@ Api.Messages.Send(new MessagesSendParams
 {
     UserId = 12345678, //Id получателя
     Message = "Message", //Сообщение
-    RandomId = new Random().Next(999999) //Уникальный идентификатор
+    RandomId = new Random().Next(999999) //ужасный уникальный идентификатор
 });
 ``` 
 
