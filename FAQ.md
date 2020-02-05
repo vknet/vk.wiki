@@ -299,13 +299,13 @@ class VKMessageManager
             LongPollHistoryResponse longPollResponse = _api.Messages.GetLongPollHistory(new MessagesGetLongPollHistoryParams() {
                 Ts = ts,
                 Pts = pts, 
-                Fields = UsersFields.Photo100 //Указывает поля, которые будут возвращаться для каждого профиля. В данном примере  для каждого отправителя сообщения получаем фото 100х100
+                Fields = UsersFields.Photo100 //Указывает поля, которые будут возвращаться для каждого профиля. В данном примере для каждого отправителя сообщения получаем фото 100х100
             });
 
             //Получаем новый pts
             pts = longPollResponse.NewPts;
 
-            //Тут пробегаемся по циклу входящих уведомлений
+            //Тут пробегаемся по массиву входящих уведомлений
             for (int i = 0; i < longPollResponse.History.Count; i++) {
                 //И обрабатываем код уведомления - https://vk.com/dev/using_longpoll_2?f=3.%2B%D0%A1%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0%2B%D1%81%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9
                 switch (longPollResponse.History[i][0]) {
