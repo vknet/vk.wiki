@@ -255,7 +255,7 @@ Api.Messages.Send(new MessagesSendParams
 
 ***
 ## Как обрабатывать входящие сообщения пользователя (так же такие события как, к примеру, смена аватарки беседы и т.п.)
-Тут можно посмотреть [коды событий -](https://vk.com/dev/using_longpoll_2?f=3.%2B%D0%A1%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0%2B%D1%81%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9)
+[Тут](https://vk.com/dev/using_longpoll_2?f=3.%2B%D0%A1%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0%2B%D1%81%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9) можно посмотреть коды событий
 
 Класс обработчика:
 ```csharp
@@ -265,7 +265,7 @@ class VKMessageManager
     private ulong ts;
     private ulong? pts;
 
-    //Событие нового сообщения
+    //Событие для уведомления о новом сообщении
     public event Action<Message, User> OnNewMessage;
 
     public VKMessageManager() 
