@@ -299,7 +299,7 @@ class VKMessageManager
             LongPollHistoryResponse longPollResponse = _api.Messages.GetLongPollHistory(new MessagesGetLongPollHistoryParams() {
                 Ts = ts,
                 Pts = pts, 
-                Fields = UsersFields.Photo100 //Указывает которые будут возвращаться для каждого профиля. В данном примере  для каждого отправителя сообщения получаем фото 100х100
+                Fields = UsersFields.Photo100 //Указывает поля, которые будут возвращаться для каждого профиля. В данном примере  для каждого отправителя сообщения получаем фото 100х100
             });
 
             //Получаем новый pts
@@ -312,7 +312,7 @@ class VKMessageManager
                     //Код 4 - новое сообщение
                     case 4:
                         //Тут логика обработки сообщения
-                        //К примеру возбудим событие
+                        //К примеру, возбуждаем событие
                         OnNewMessage?.Invoke(
                             longPollResponse.Messages[i], 
                             longPollResponse.Profiles
