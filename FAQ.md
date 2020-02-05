@@ -331,12 +331,12 @@ class VKMessageManager
 ```
 Использование:
 ```csharp
-    //В консольном приложении этот код помещается в public static void Main()
-    VKMessageManager manager = new VKMessageManager();
-    manager.OnNewMessage += (message, sender) => {
-        //Обрабатываем входящее сообщение
-    };
-    manager.StartMessagesHandling();
+//В консольном приложении этот код помещается в public static void Main()
+VKMessageManager manager = new VKMessageManager();
+manager.OnNewMessage += (message, sender) => {
+    //Обрабатываем входящее сообщение
+};
+manager.StartMessagesHandling();
 ```
 
 ***
