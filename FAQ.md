@@ -307,7 +307,7 @@ class VKMessageManager
 
             //Тут пробегаемся по массиву входящих уведомлений
             for (int i = 0; i < longPollResponse.History.Count; i++) {
-                //И обрабатываем код уведомления - https://vk.com/dev/using_longpoll_2?f=3.%2B%D0%A1%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0%2B%D1%81%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9
+                //И обрабатываем [код уведомления](https://vk.com/dev/using_longpoll_2?f=3.%2B%D0%A1%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0%2B%D1%81%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9) -
                 switch (longPollResponse.History[i][0]) {
                     //Код 4 - новое сообщение
                     case 4:
