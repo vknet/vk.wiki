@@ -254,6 +254,92 @@ Api.Messages.Send(new MessagesSendParams
 Указав ширину и долготу, мы отправим пользователю сообщение с картой, на которой будет отмечена точка с данными координатами.  
 
 ***
+## Как обрабатывать входящие сообщения пользователя (так же такие события как, к примеру, смена аватарки беседы и т.п.)
+
+Класс обработчика:
+```csharp
+class VKMessageManager
+{
+    private VkApi _api = new VkApi();
+    private ulong ts;
+    private ulong? pts;
+
+    //Событие нового сообщения
+    public event Action<Message, User> OnNewMessage;
+
+    public VKMessageManager() 
+    {
+        //Авторизуемся с учетной записью пользователя. 
+        //Для обхода блокировки сообщений используем ApplicationId какого-нибудь официально зарегистрированного приложения
+        //либо используем Bypass. В примере ApplicationId приложения Kate Mobile. 
+        _api.Authorize(new ApiAuthParams() {
+            ApplicationId = 2685278,
+            Login = "login", //email или телефон
+            Password = "password", //пароль от учетной записи
+            Settings = Settings.All //берем полный доступ
+        });
+    }
+    
+    public void StartMessagesHandling() 
+    {
+        //Соединяемся с сервером Long Poll запросов и получаем необходимые ts и pts
+        LongPollServerResponse longPoolServerResponse = _api.Messages.GetLongPollServer(needPts: true);
+        ts = Convert.ToUInt64(longPoolServerResponse.Ts);
+        pts = longPoolServerResponse.Pts;
+
+        //В отдельном потоке запускаем метод, который будет постоянно опрашивать Long Poll сервер на наличие новых сообщений
+        new Thread(LongPollEventLoop).Start();
+    }
+
+    public void LongPollEventLoop() 
+    {
+        //Запускаем бесконечный цикл опроса
+        while (true) {
+            //Отправляем запрос на сервер
+            LongPollHistoryResponse longPollResponse = _api.Messages.GetLongPollHistory(new MessagesGetLongPollHistoryParams() {
+                Ts = ts,
+                Pts = pts, 
+                Fields = UsersFields.Photo100 //Указывает которые будут возвращаться для каждого профиля. В данном примере  для каждого отправителя сообщения получаем фото 100х100
+            });
+
+            //Получаем новый pts
+            pts = longPollResponse.NewPts;
+
+            //Тут пробегаемся по циклу входящих уведомлений
+            for (int i = 0; i < longPollResponse.History.Count; i++) {
+                //И обрабатываем код уведомления - https://vk.com/dev/using_longpoll_2?f=3.%2B%D0%A1%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0%2B%D1%81%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9
+                switch (longPollResponse.History[i][0]) {
+                    //Код 4 - новое сообщение
+                    case 4:
+                        //Тут логика обработки сообщения
+                        //К примеру возбудим событие
+                        OnNewMessage?.Invoke(
+                            longPollResponse.Messages[i], 
+                            longPollResponse.Profiles
+                             .Where(u => u.Id == longPollResponse.Messages[i].FromId)
+                             .FirstOrDefault()
+                        );
+
+                        //longPollResponse.Messages[i] - сообщение
+                        //longPollResponse.Profiles.Where(u => u.Id == longPollResponse.Messages[i].FromId).FirstOrDefault() - отправитель сообщения
+                        break;
+                }
+            }
+        }
+    }
+}
+```
+Использование:
+```csharp
+    //В консольном приложении этот код помещается в public static void Main()
+    VKMessageManager manager = new VKMessageManager();
+    manager.OnNewMessage += (message, sender) => {
+        //Обрабатываем входящее сообщение
+    };
+    manager.StartMessagesHandling();
+```
+
+***
 ## Как получить ссылку на аудиозапиись в формате mp3?
 
 ```csharp
