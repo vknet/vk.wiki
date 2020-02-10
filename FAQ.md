@@ -226,6 +226,17 @@ var keyboard = new MessageKeyboard
     }
 };
 ```
+Так же есть построитель клавиатур который предосталяет удобный Fluent интерфейс
+```csharp
+var keyboard = new KeyboardBuilder()
+                .AddButton("Подтвердить", "btnValue", KeyboardButtonColor.Primary)
+                .SetInline(false)
+                .SetOneTime()
+                .AddLine()
+                .AddButton("Отменить", "btnValue", KeyboardButtonColor.Primary)
+                .Build();
+```
+
 Для отправки данной клавиатуры нужно просто передать ее при отправке сообщения в свойстве Keyboard:    
 ```csharp
 Api.Messages.Send(new MessagesSendParams
