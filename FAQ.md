@@ -324,7 +324,7 @@ class VKMessageManager
                     //Код 4 - новое сообщение
                     case 4:
                         //Тут логика обработки сообщения
-                        //К примеру, возбуждаем событие
+                        //К примеру, возбуждаем (ахх~) событие
                         OnNewMessage?.Invoke(
                             longPollResponse.Messages[i], 
                             longPollResponse.Profiles
