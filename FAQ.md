@@ -374,3 +374,6 @@ audio.Url.DecodeAudioUrl();
 ## Решение по обходу блокировки API Audio https://github.com/hikiblade/VkNet.AudioBypass
 
 ## Реализация Callback https://github.com/atckun/VkNetCallbackTemplate
+## Инструментарий для ботоводов: 
+https://github.com/ariusbronte/VkNet.FluentCommands.GroupBot
+https://github.com/ariusbronte/VkNet.FluentCommands.UserBot
