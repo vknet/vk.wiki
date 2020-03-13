@@ -373,6 +373,40 @@ audio.Url.DecodeAudioUrl();
 ```
 
 ***
+## Как использовать прокси?
+
+``` cs
+var serviceCollection = new ServiceCollection();
+serviceCollection.AddSingleton<IWebProxy>(new WebProxy(_address){...creds...});
+var api = new VkApi(serviceCollection);
+```
+
+Создайте класс ProxyHttpClientFactory
+```cs
+using Flurl.Http.Configuration;
+
+public class ProxyHttpClientFactory : DefaultHttpClientFactory {
+ private string _address;
+
+ public ProxyHttpClientFactory(string address) {
+  _address = address;
+ }
+
+ public override HttpMessageHandler CreateMessageHandler() {
+  return new HttpClientHandler {
+   Proxy = new WebProxy(_address),
+    UseProxy = true
+  };
+ }
+}
+```
+Теперь можно установить прокси:
+```cs
+FlurlHttp.Configure(settings => {
+settings.HttpClientFactory = new ProxyHttpClientFactory("http://myproxyserver");
+});
+```
+***
 ## Решение по обходу блокировки API Audio https://github.com/hikiblade/VkNet.AudioBypass
 
 ## Реализация Callback https://github.com/atckun/VkNetCallbackTemplate
