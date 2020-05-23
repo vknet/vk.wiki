@@ -13,31 +13,31 @@
 
 ``` cs
 static void Main(string[] args)
-        {
-            Log.Logger = new LoggerConfiguration()
-                .MinimumLevel
-                .Debug()
-                .WriteTo
-                .Console()
-                .WriteTo
-                .File("log.txt",
-                    rollingInterval: RollingInterval.Day,
-                    rollOnFileSizeLimit: true)
-                .CreateLogger();
-            // Контейнер для инверсии зависимостей
-            var services = new ServiceCollection();
+{
+	Log.Logger = new LoggerConfiguration()
+		.MinimumLevel
+		.Debug()
+		.WriteTo
+		.Console()
+		.WriteTo
+		.File("log.txt",
+			rollingInterval: RollingInterval.Day,
+			rollOnFileSizeLimit: true)
+		.CreateLogger();
+	// Контейнер для инверсии зависимостей
+	var services = new ServiceCollection();
 
-            // Регистрация логгера
-            services.AddLogging(builder =>
-            {
-                builder.ClearProviders();
-                builder.SetMinimumLevel(LogLevel.Trace);
-                builder.AddSerilog(dispose: true);
-            });
-            var api = new VkApi(services);
-            api.Authorize(...);
-            Console.WriteLine(api.Token);
+	// Регистрация логгера
+	services.AddLogging(builder =>
+	{
+		builder.ClearProviders();
+		builder.SetMinimumLevel(LogLevel.Trace);
+		builder.AddSerilog(dispose: true);
+	});
+	var api = new VkApi(services);
+	api.Authorize(...);
+	Console.WriteLine(api.Token);
 
-            Console.ReadLine();
-        }
+	Console.ReadLine();
+}
 ```
