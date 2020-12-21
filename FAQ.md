@@ -354,7 +354,7 @@ manager.StartMessagesHandling();
 ```
 
 ***
-## Как получить ссылку на аудиозапиись в формате mp3?
+## [Как получить ссылку на аудиозапиись в формате mp3?](https://github.com/vknet/vk/discussions/1100)
 
 ```csharp
 public static Uri DecodeAudioUrl(this Uri audioUrl)
