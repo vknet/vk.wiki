@@ -320,25 +320,26 @@ class VKMessageManager
             pts = longPollResponse.NewPts;
 
             //Тут пробегаемся по массиву событий
-            for (int i = 0; i < longPollResponse.History.Count; i++) {
-                //И обрабатываем код события
-                switch (longPollResponse.History[i][0]) {
-                    //Код 4 - новое сообщение
-                    case 4:
-                        //Тут логика обработки сообщения
-                        //К примеру, возбуждаем (ахх~) событие
-                        OnNewMessage?.Invoke(
-                            longPollResponse.Messages[i], 
-                            longPollResponse.Profiles
-                             .Where(u => u.Id == longPollResponse.Messages[i].FromId)
-                             .FirstOrDefault()
-                        );
-
-                        //longPollResponse.Messages[i] - сообщение
-                        //longPollResponse.Profiles.Where(u => u.Id == longPollResponse.Messages[i].FromId).FirstOrDefault() - отправитель сообщения
-                        break;
+            foreach (var longPollResult in longPollResponse.History)
+                {
+                    switch (longPollResult[0])
+                    {
+                        //Код 4 - новое сообщение
+                        case 4:
+                            //Тут логика обработки сообщения
+                            //К примеру, возбуждаем (ахх~) событие
+                            OnNewMessage?.Invoke(
+                                longPollResponse.Messages[0],
+                                longPollResponse.Profiles
+                                    .Where(u => u.Id == longPollResponse.Messages[0].FromId)
+                                    .FirstOrDefault()
+                            );
+                            
+                            //longPollResponse.Messages[i] - сообщение
+                            //longPollResponse.Profiles.Where(u => u.Id == longPollResponse.Messages[i].FromId).FirstOrDefault() - отправитель сообщения
+                            break;
+                    }
                 }
-            }
         }
     }
 }
