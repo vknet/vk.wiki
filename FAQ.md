@@ -321,25 +321,25 @@ class VKMessageManager
 
             //Тут пробегаемся по массиву событий
             foreach (var longPollResult in longPollResponse.History)
+            {
+                switch (longPollResult[0])
                 {
-                    switch (longPollResult[0])
-                    {
-                        //Код 4 - новое сообщение
-                        case 4:
-                            //Тут логика обработки сообщения
-                            //К примеру, возбуждаем (ахх~) событие
-                            OnNewMessage?.Invoke(
-                                longPollResponse.Messages[0],
-                                longPollResponse.Profiles
-                                    .Where(u => u.Id == longPollResponse.Messages[0].FromId)
-                                    .FirstOrDefault()
-                            );
+                    //Код 4 - новое сообщение
+                    case 4:
+                        //Тут логика обработки сообщения
+                        //К примеру, возбуждаем (ахх~) событие
+                        OnNewMessage?.Invoke(
+                            longPollResponse.Messages[0],
+                            longPollResponse.Profiles
+                                .Where(u => u.Id == longPollResponse.Messages[0].FromId)
+                                .FirstOrDefault()
+                        );
                             
-                            //longPollResponse.Messages[i] - сообщение
-                            //longPollResponse.Profiles.Where(u => u.Id == longPollResponse.Messages[i].FromId).FirstOrDefault() - отправитель сообщения
-                            break;
-                    }
+                        //longPollResponse.Messages[i] - сообщение
+                        //longPollResponse.Profiles.Where(u => u.Id == longPollResponse.Messages[i].FromId).FirstOrDefault() - отправитель сообщения
+                        break;
                 }
+            }
         }
     }
 }
