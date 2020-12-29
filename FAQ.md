@@ -349,7 +349,21 @@ class VKMessageManager
 
             //Получаем новый pts
             pts = longPollResponse.NewPts;
+
+
+            // Если вы планируете отлавливать ТОЛЬКО СООБЩЕНИЯ, используйте следующий код:
+            foreach (var longPollResult in longPollResponse.Messages)
+            {
+                OnNewMessage?.Invoke(
+                    longPollResponse.Messages[0],
+                    longPollResponse.Profiles
+                        .Where(u => u.Id == longPollResponse.Messages[0].FromId)
+                        .FirstOrDefault()
+                );
+            }
        
+
+            // Если помимо сообщений вы планируете ловить что-то еще, используйте следующий код:
             for (int i = 0; i < longPollResponse.History.Count; i++)
             {
                 switch (longPollResponse.History[i][0])
@@ -359,7 +373,7 @@ class VKMessageManager
                         //Тут логика обработки сообщения
                         //К примеру, возбуждаем (ахх~) событие
                         OnNewMessage?.Invoke(
-                            longPollResponse.Messages[0],
+                            longPollResponse.Messages[i],
                             longPollResponse.Profiles
                                 .Where(u => u.Id == longPollResponse.Messages[0].FromId)
                                 .FirstOrDefault()
