@@ -247,6 +247,38 @@ Api.Messages.Send(new MessagesSendParams
     RandomId = new Random().Next(999999) //Уникальный идентификатор
 });
 ```
+
+Как работать с **payload** кнопок:
+```csharp
+// Воспользуемся обработчиком сообщений VKMessageManager с авторизацией от группы (см.ниже)
+// У нас есть данная клавиатура, которую мы отправим с сообщением (см.выше):
+var keyboard = new KeyboardBuilder()
+                .AddButton("Привет", "hello", KeyboardButtonColor.Primary) // "hello" является полезной нагрузкой (payload)
+                .SetInline(false)
+                .Build();
+
+//Теперь нам нужен сам обработчик:
+VKMessageManager manager = new VKMessageManager();
+manager.OnNewMessage += (message, sender) => {
+
+    switch (message.Payload) // Получаем payload кнопок, после чего обрабатываем его
+    {
+        case "{\"button\":\"hello\"}": // payload кнопок приходит в данном формате, "hello" наша полезная нагрузка (payload)
+          
+            await _api.Messages.SendAsync(new MessagesSendParams()
+            {
+                PeerId = message.PeerId.Value, // Отправим сообщение туда, откуда получили
+                RandomId = random.Next(int.MinValue, int.MaxValue), // Уникальный идентификатор
+                Message = "Кнопка \"Привет\" работает!!!" // Сообщение
+            });
+                        
+            break;
+     }
+};
+manager.StartMessagesHandling();
+
+```
+
 Подробную информацию о клавиатурах можно найти [здесь](https://vk.com/dev/bots_docs_3).  
 
 ***
