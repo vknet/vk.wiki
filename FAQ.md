@@ -252,8 +252,8 @@ Api.Messages.Send(new MessagesSendParams
 ```csharp
 // У нас есть данная клавиатура, которую мы отправим с сообщением (см.выше):
 var keyboard = new KeyboardBuilder()
-                .AddButton("Привет", "hello", KeyboardButtonColor.Primary) // "hello" является полезной нагрузкой (payload)
-                .SetInline(false)
+                .AddButton("Привет", "hello", KeyboardButtonColor.Primary, "main") // "hello" является полезной нагрузкой (payload)
+                .SetInline(false)                                                  // "main" является типом кнопки payload
                 .Build();
 
 // Воспользуемся обработчиком сообщений VKMessageManager с авторизацией от группы (см.ниже)
@@ -262,7 +262,9 @@ manager.OnNewMessage += (message, sender) => {
 
     switch (message.Payload) // Получаем payload кнопок, после чего обрабатываем его
     {
-        case "{\"button\":\"hello\"}": // payload кнопок приходит в данном формате, "hello" наша полезная нагрузка (payload)
+        // payload кнопок приходит в данном формате, "hello" наша полезная нагрузка (payload)
+        // "main" тип, который мы указали в кнопке, не указывая его, он будет равен "button"
+        case "{\"main\":\"hello\"}": 
           
             await Api.Messages.SendAsync(new MessagesSendParams()
             {
