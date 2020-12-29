@@ -264,7 +264,7 @@ manager.OnNewMessage += (message, sender) => {
     {
         case "{\"button\":\"hello\"}": // payload кнопок приходит в данном формате, "hello" наша полезная нагрузка (payload)
           
-            await _api.Messages.SendAsync(new MessagesSendParams()
+            await Api.Messages.SendAsync(new MessagesSendParams()
             {
                 PeerId = message.PeerId.Value,                      // Отправим сообщение туда, откуда получили
                 RandomId = random.Next(int.MinValue, int.MaxValue), // Уникальный идентификатор
