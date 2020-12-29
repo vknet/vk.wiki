@@ -350,6 +350,19 @@ class VKMessageManager
 VKMessageManager manager = new VKMessageManager();
 manager.OnNewMessage += (message, sender) => {
     //Обрабатываем входящее сообщение
+    switch (message.Text.ToLower()) //входящие сообщения преобразуем в нижний регистр во избежании проблем с ним
+    {
+        case "привет":
+          
+            await _api.Messages.SendAsync(new MessagesSendParams()
+            {
+                PeerId = message.PeerId.Value,
+                RandomId = random.Next(int.MinValue, int.MaxValue),
+                Message = "Привет!!!"
+            });
+                        
+            break;
+     }
 };
 manager.StartMessagesHandling();
 ```
