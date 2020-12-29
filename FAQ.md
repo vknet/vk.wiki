@@ -349,11 +349,10 @@ class VKMessageManager
 
             //Получаем новый pts
             pts = longPollResponse.NewPts;
-
-            //Если вы планируете отслеживать ТОЛЬКО СООБЩЕНИЯ, используйте следующий код:
-            foreach (var longPollResult in longPollResponse.History)
+       
+            for (int i = 0; i < longPollResponse.History.Count; i++)
             {
-                switch (longPollResult[0])
+                switch (longPollResponse.History[i][0])
                 {
                     //Код 4 - новое сообщение
                     case 4:
@@ -366,28 +365,6 @@ class VKMessageManager
                                 .FirstOrDefault()
                         );
                             
-                        //longPollResponse.Messages[i] - сообщение
-                        //longPollResponse.Profiles.Where(u => u.Id == longPollResponse.Messages[i].FromId).FirstOrDefault() - отправитель сообщения
-                        break;
-                }
-            }
-
-            // Если помимо сообщений вам требуется отслеживать что-то еще, используйте следующий код:
-            for (int i = 0; i < longPollResponse.History.Count; i++)
-            {
-                switch (longPollResponse.History[i][0])
-                {
-                    //Код 4 - новое сообщение
-                    case 4:
-                        //Тут логика обработки сообщения
-                        //К примеру, возбуждаем (ахх~) событие
-                        OnNewMessage?.Invoke(
-                            longPollResponse.Messages[i],
-                            longPollResponse.Profiles
-                                .Where(u => u.Id == longPollResponse.Messages[0].FromId)
-                                .FirstOrDefault()
-                        );
-
                         //longPollResponse.Messages[i] - сообщение
                         //longPollResponse.Profiles.Where(u => u.Id == longPollResponse.Messages[i].FromId).FirstOrDefault() - отправитель сообщения
                         break;
