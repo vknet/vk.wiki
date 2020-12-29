@@ -267,9 +267,9 @@ manager.OnNewMessage += (message, sender) => {
           
             await _api.Messages.SendAsync(new MessagesSendParams()
             {
-                PeerId = message.PeerId.Value, // Отправим сообщение туда, откуда получили
+                PeerId = message.PeerId.Value,                      // Отправим сообщение туда, откуда получили
                 RandomId = random.Next(int.MinValue, int.MaxValue), // Уникальный идентификатор
-                Message = "Кнопка \"Привет\" работает!!!" // Сообщение
+                Message = "Кнопка \"Привет\" работает!!!"           // Сообщение
             });
                         
             break;
