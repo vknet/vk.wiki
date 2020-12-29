@@ -250,14 +250,13 @@ Api.Messages.Send(new MessagesSendParams
 
 Как работать с **payload** кнопок:
 ```csharp
-// Воспользуемся обработчиком сообщений VKMessageManager с авторизацией от группы (см.ниже)
 // У нас есть данная клавиатура, которую мы отправим с сообщением (см.выше):
 var keyboard = new KeyboardBuilder()
                 .AddButton("Привет", "hello", KeyboardButtonColor.Primary) // "hello" является полезной нагрузкой (payload)
                 .SetInline(false)
                 .Build();
 
-//Теперь нам нужен сам обработчик:
+// Воспользуемся обработчиком сообщений VKMessageManager с авторизацией от группы (см.ниже)
 VKMessageManager manager = new VKMessageManager();
 manager.OnNewMessage += (message, sender) => {
 
