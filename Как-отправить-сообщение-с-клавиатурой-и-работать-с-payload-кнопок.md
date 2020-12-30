@@ -73,3 +73,5 @@ manager.OnNewMessage += (message, sender) => {
 manager.StartMessagesHandling();
 
 ```
+
+Подробную информацию о клавиатурах можно найти [здесь](https://vk.com/dev/bots_docs_3). 
