@@ -74,6 +74,6 @@ manager.StartMessagesHandling();
 
 ```
 
-[Тут](https://github.com/vknet/vk/discussions/1108) обработчик VKMessageManager
+Обработчик VKMessageManager [здесь](https://github.com/vknet/vk/discussions/1108).
 
 Подробную информацию о клавиатурах можно найти [здесь](https://vk.com/dev/bots_docs_3). 
