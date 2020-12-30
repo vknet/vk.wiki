@@ -352,7 +352,7 @@ class VKMessageManager
             pts = longPollResponse.NewPts;
 
 
-            // Если вы планируете отлавливать ТОЛЬКО СООБЩЕНИЯ, используйте следующий код:
+            // Если вы планируете отлавливать ТОЛЬКО СООБЩЕНИЯ В ЛС, используйте следующий код:
             foreach (var longPollResult in longPollResponse.Messages)
             {
                 OnNewMessage?.Invoke(
