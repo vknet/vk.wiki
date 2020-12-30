@@ -21,7 +21,7 @@ var keyboard = new MessageKeyboard
     }
 };
 ```
-Так же есть построитель клавиатур который предосталяет удобный Fluent интерфейс
+Так же есть построитель клавиатур который предоставляет удобный Fluent интерфейс
 ```csharp
 var keyboard = new KeyboardBuilder()
                 .AddButton("Подтвердить", "btnValue", KeyboardButtonColor.Primary)
