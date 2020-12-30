@@ -1,4 +1,4 @@
-[Обработчик VKMessageManager](https://github.com/vknet/vk/discussions/1108)
+
 
 Для примера используем простую клавиатуру с одной кнопкой, имеющей надпись "Привет":  
 ```csharp
@@ -51,7 +51,7 @@ var keyboard = new KeyboardBuilder()
                 .SetInline(false)                                                  
                 .Build();
 
-// Воспользуемся обработчиком сообщений VKMessageManager с авторизацией от группы (ссылка выше)
+// Воспользуемся обработчиком сообщений VKMessageManager с авторизацией от группы (ссылка ниже)
 VKMessageManager manager = new VKMessageManager();
 manager.OnNewMessage += (message, sender) => {
 
@@ -73,5 +73,7 @@ manager.OnNewMessage += (message, sender) => {
 manager.StartMessagesHandling();
 
 ```
+
+[Обработчик VKMessageManager](https://github.com/vknet/vk/discussions/1108)
 
 Подробную информацию о клавиатурах можно найти [здесь](https://vk.com/dev/bots_docs_3). 
