@@ -53,15 +53,15 @@
 
 ***
 
+### Не нашли интересующий вопрос? Посмотрите [здесь](https://github.com/vknet/vk/discussions)
+
+***
+
 ### Решение по обходу блокировки API Audio https://github.com/hikiblade/VkNet.AudioBypass
 
 ***
 
 ### Реализация Callback https://github.com/atckun/VkNetCallbackTemplate
-
-***
-
-### Не нашли интересующий вопрос? Посмотрите [здесь](https://github.com/vknet/vk/discussions)
 
 ***
 
