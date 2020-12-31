@@ -61,6 +61,10 @@
 
 ***
 
+### Не нашли интересующий вопрос? Посмотрите [здесь](https://github.com/vknet/vk/discussions)
+
+***
+
 ### Инструментарий для ботоводов: 
 ### https://github.com/ariusbronte/VkNet.FluentCommands.GroupBot
 ### https://github.com/ariusbronte/VkNet.FluentCommands.UserBot
