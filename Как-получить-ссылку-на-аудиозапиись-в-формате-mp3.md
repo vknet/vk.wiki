@@ -13,3 +13,5 @@ public static Uri DecodeAudioUrl(this Uri audioUrl)
 //...
 audio.Url.DecodeAudioUrl();
 ```
+
+Если у вас есть вопросы по данному методу, пишите их [сюда](https://github.com/vknet/vk/discussions/1100)
