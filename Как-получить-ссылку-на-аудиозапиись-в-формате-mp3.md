@@ -15,3 +15,5 @@ audio.Url.DecodeAudioUrl();
 ```
 
 Если у вас есть вопросы по данному методу, пишите их [сюда](https://github.com/vknet/vk/discussions/1100)
+
+Для связи с [разработчиками](https://github.com/vknet/vk/wiki/Вопросы-разработчикам)
