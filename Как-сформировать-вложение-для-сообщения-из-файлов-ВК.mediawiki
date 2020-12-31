@@ -13,3 +13,5 @@ Api.Messages.Send(new MessagesSendParams
 	PeerId = Api.UserId.Value
 });
 ```
+
+Если у вас есть вопросы по данному методу, пишите их [сюда](https://github.com/vknet/vk/discussions/1103)
