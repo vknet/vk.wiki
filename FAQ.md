@@ -12,6 +12,10 @@
 
 ***
 
+### [Как настроить Proxy?](https://github.com/vknet/vk/discussions/1113)
+
+***
+
 ### [Что делать при возникновении ошибки **CaptchaNeededException**?](https://github.com/vknet/vk/discussions/1101)
 
 ***
