@@ -33,7 +33,7 @@
 
 ***
 
-### [Как отправить сообщение с клавиатурой?](https://github.com/vknet/vk/discussions/1106)  
+### [Как отправить сообщение с клавиатурой и работать с payload кнопок?](https://github.com/vknet/vk/discussions/1106)  
 
 ***
 
