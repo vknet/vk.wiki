@@ -53,7 +53,7 @@
 
 ***
 
-### Не нашли интересующий вопрос? Посмотрите [здесь](https://github.com/vknet/vk/discussions)
+### **Не нашли интересующий вопрос? Посмотрите [здесь](https://github.com/vknet/vk/discussions)**
 
 ***
 
