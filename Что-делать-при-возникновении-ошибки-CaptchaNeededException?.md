@@ -2,3 +2,5 @@
 ``` csharp
 var api = new VkApi(LogManager.CreateNullLogger(), new CptchCaptchaSolver());
 ```
+
+Для связи с [разработчиками](https://github.com/vknet/vk/wiki/Вопросы-разработчикам)
