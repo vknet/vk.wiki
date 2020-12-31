@@ -78,4 +78,6 @@ manager.StartMessagesHandling();
 
 Если у вас есть вопросы по данному методу, пишите их [сюда](https://github.com/vknet/vk/discussions/1106)
 
+Для связи с [разработчиками](https://github.com/vknet/vk/wiki/Вопросы-разработчикам)
+
 Подробную информацию о клавиатурах можно найти [здесь](https://vk.com/dev/bots_docs_3). 
