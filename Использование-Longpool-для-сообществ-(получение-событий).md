@@ -12,9 +12,9 @@ var longPool = new BotsLongPoolUpdatesHandler(new(_api, _groupId)
         // TODO Отправляем ошибку в логгер
     },
     // Сюда приходят ошибки, при которых получение событий продолжит работать стабильно.
-    OnWarn = (@params) =>
+    OnWarn = (exception) =>
     {
-        switch (@params)
+        switch (exception)
         {
             case PublicServerErrorException:
             case HttpRequestException:
