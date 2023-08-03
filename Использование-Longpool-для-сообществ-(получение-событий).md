@@ -1,4 +1,3 @@
-Пример получения событий у сообщества с помощью лонгпулла:
 ```c#
 var longPool = new BotsLongPoolUpdatesHandler(new(_api, _groupId)
 {
