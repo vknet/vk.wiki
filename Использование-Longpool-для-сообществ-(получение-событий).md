@@ -31,6 +31,7 @@ var longPool = new BotsLongPoolUpdatesHandler(new(_api, _groupId)
             }
         }
     },
+    // Сюда приходят все события
     OnUpdates = (e) =>
     {
         var updates = new List<GroupUpdate>();
