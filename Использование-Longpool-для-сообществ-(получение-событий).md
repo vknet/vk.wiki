@@ -25,7 +25,6 @@ var longPool = new BotsLongPoolUpdatesHandler(new(_api, _groupId)
             }
             default:
             {
-                // Неизвестные предупреждения. 
                 // TODO Отправляем ошибку в логгер
                 return;
             }
