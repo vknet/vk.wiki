@@ -9,7 +9,7 @@ var longPool = new BotsLongPoolUpdatesHandler(new(_api, _groupId)
     // Сюда приходят критические ошибки, которые могут помешать получению событий. Рекомендуется отправлять их в логгер.
     OnException = (exception) => 
     {
-        // TODO Отправляем ошибку в логгер
+        // TODO Отправлять ошибку в логгер
     },
     // Сюда приходят ошибки, при которых получение событий продолжит работать стабильно.
     OnWarn = (exception) =>
@@ -25,7 +25,7 @@ var longPool = new BotsLongPoolUpdatesHandler(new(_api, _groupId)
             }
             default:
             {
-                // TODO Отправляем ошибку в логгер
+                // TODO Отправлять ошибку в логгер
                 return;
             }
         }
@@ -50,7 +50,7 @@ var longPool = new BotsLongPoolUpdatesHandler(new(_api, _groupId)
             }
 
             // Тут бывает ошибка сериализации JSON, если ВК пришлёт что-то странное.
-            // TODO Отправляем ошибку в логгер
+            // TODO Отправлять ошибку в логгер
         }
 
         if (!updates.Any())
