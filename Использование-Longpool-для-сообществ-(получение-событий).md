@@ -33,7 +33,7 @@ var longPool = new BotsLongPoolUpdatesHandler(new(_api, _groupId)
     // Сюда приходят все события
     OnUpdates = (e) =>
     {
-        // Отделяем обновления и ошибки
+        // Отделяем GroupUpdate от Exception
         var updates = new List<GroupUpdate>();
         foreach (var updateEvent in e.Updates)
         {
