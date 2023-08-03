@@ -1,3 +1,4 @@
+## **Этот функционал доступен начиная с VkNet 1.76!**
 ```c#
 var longPool = new BotsLongPoolUpdatesHandler(new(_api, _groupId)
 {
