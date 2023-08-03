@@ -35,6 +35,7 @@ var longPool = new BotsLongPoolUpdatesHandler(new(_api, _groupId)
     {
         // Отделяем GroupUpdate от Exception
         var updates = new List<GroupUpdate>();
+
         foreach (var updateEvent in e.Updates)
         {
             if (updateEvent.Update != null)
