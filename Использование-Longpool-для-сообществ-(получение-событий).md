@@ -33,9 +33,8 @@ var longPool = new BotsLongPoolUpdatesHandler(new(_api, _groupId)
     // Сюда приходят все события
     OnUpdates = (e) =>
     {
+        // Отделяем обновления и ошибки
         var updates = new List<GroupUpdate>();
-        // Отделяем обновления и ошибки связанные с сериализацией JSON. 
-        // Ошибки бывают, если ВК пришлёт что-то странное.
         foreach (var updateEvent in e.Updates)
         {
             if (updateEvent.Update != null)
@@ -49,6 +48,7 @@ var longPool = new BotsLongPoolUpdatesHandler(new(_api, _groupId)
                 continue;
             }
 
+            // Тут бывает ошибка сериализации JSON, если ВК пришлёт что-то странное.
             // TODO Отправляем ошибку в логгер
         }
 
