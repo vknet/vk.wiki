@@ -62,7 +62,7 @@ var longPool = new BotsLongPoolUpdatesHandler(new(_api, _groupId)
         // Дальше, например получаем новые сообщения. Тут уже зависит от вашей задачи.
         var newMessages = updates.Where(x => x.Instance is MessageNew)
             .Select(x => x.Instance as MessageNew);
-        // TODO Обрабатываем полученные события
+        // TODO Обработать полученные события
     }
 });
 // Запускаем слежение за событиями
