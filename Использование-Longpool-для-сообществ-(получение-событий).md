@@ -65,6 +65,6 @@ var longPool = new BotsLongPoolUpdatesHandler(new(_api, _groupId)
         // TODO Обработать полученные события
     }
 });
-// Запускаем слежение за событиями
+// Запускаем отслеживание событий
 await longPool.RunAsync();
 ```
