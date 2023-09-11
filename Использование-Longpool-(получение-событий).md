@@ -104,7 +104,7 @@ var longPool = new UsersLongPoolUpdatesHandler(new(_api)
     // Сюда приходят все события
     OnUpdates = (e) =>
     {
-        // Отделяем GroupUpdate от Exception
+        // Отделяем Message от Exception
         var messages = new List<Message>();
 
         foreach (var messageEvent in e.Messages)
