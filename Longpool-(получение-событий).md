@@ -1,7 +1,7 @@
 ## **!!! Этот функционал доступен начиная с VkNet 1.76**
 ### Для сообществ
 ```c#
-var longPool = new BotsLongPoolUpdatesHandler(new(_api, _groupId)
+var longPoll = new BotsLongPollUpdatesHandler(new(_api, _groupId)
 {
     // Вы можете сохранять Ts от последнего обработанного события и при перезапуске бота вставлять его сюда, чтобы ничего не пропустить.
     Ts = null,
@@ -67,11 +67,11 @@ var longPool = new BotsLongPoolUpdatesHandler(new(_api, _groupId)
     }
 });
 // Запускаем отслеживание событий
-await longPool.RunAsync();
+await longPoll.RunAsync();
 ```
 ### Для пользователей
 ```c#
-var longPool = new UsersLongPoolUpdatesHandler(new(_api)
+var longPoll = new UsersLongPollUpdatesHandler(new(_api)
 {
     // Вы можете сохранять Pts от последнего обработанного события и при перезапуске бота вставлять его сюда, чтобы ничего не пропустить.
     Pts = null,
@@ -134,5 +134,6 @@ var longPool = new UsersLongPoolUpdatesHandler(new(_api)
     }
 });
 // Запускаем отслеживание событий
-await longPool.RunAsync();
+await longPoll.RunAsync();
 ```
+Если у вас старая версия (VkNet 1.76) переименуйте LongPoll на LongPool, в этой версии была опечатка.
